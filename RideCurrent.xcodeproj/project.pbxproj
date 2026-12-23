@@ -7,8 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1691578FD15AB7F485F9A089 /* AppIcon60x60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C6AEA5878A219C142907E1C; };
-		1691578FD15AB7F485F9A090 /* AppIcon60x60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C6AEA5878A219C142907E1D; };
+		1691578FD15AB7F485F9A089 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9C6AEA5878A219C142907E1C; };
 		39438F85DE9C78BCB0AB7AB3 /* Bluetooth.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA7DD3B9A692EFD7C17CA2AE /* Bluetooth.swift */; };
 		58AF99069A4629ADCBE10E13 /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AE26CAB86FCAC77416DD527 /* Session.swift */; };
 		8E077AF317B08589DA61CAB3 /* RideCurrentApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8207EDA23EC98D348272654 /* RideCurrentApp.swift */; };
@@ -27,8 +26,7 @@
 		8494103A944B291865B1E664 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		8A5CF07FB05DCBBD7FF75626 /* Backup.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Backup.swift; sourceTree = "<group>"; };
 		95BE2A1D541262821376E411 /* RideCurrent.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RideCurrent.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		9C6AEA5878A219C142907E1C /* AppIcon60x60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon60x60@2x.png"; sourceTree = "<group>"; };
-		9C6AEA5878A219C142907E1D /* AppIcon60x60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon60x60@3x.png"; sourceTree = "<group>"; };
+		9C6AEA5878A219C142907E1C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BA7DD3B9A692EFD7C17CA2AE /* Bluetooth.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Bluetooth.swift; sourceTree = "<group>"; };
 		E8207EDA23EC98D348272654 /* RideCurrentApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RideCurrentApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -97,8 +95,7 @@
 			children = (
 				BA7DD3B9A692EFD7C17CA2AE /* Bluetooth.swift */,
 				E8207EDA23EC98D348272654 /* RideCurrentApp.swift */,
-				9C6AEA5878A219C142907E1C /* AppIcon60x60@2x.png */,
-				9C6AEA5878A219C142907E1D /* AppIcon60x60@3x.png */,
+				9C6AEA5878A219C142907E1C /* Assets.xcassets */,
 			);
 			name = App;
 			path = App;
@@ -158,8 +155,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1691578FD15AB7F485F9A089 /* AppIcon60x60@2x.png in Resources */,
-				1691578FD15AB7F485F9A090 /* AppIcon60x60@3x.png in Resources */,
+				1691578FD15AB7F485F9A089 /* Assets.xcassets in Resources */,
 				9448C8FEFE7BC1CA14AD1440 /* LICENSE-Material-Icons.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -306,6 +302,7 @@
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGNING_REQUIRED = NO;
 				CODE_SIGN_IDENTITY = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "闪骑调校";
@@ -334,6 +331,7 @@
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGNING_REQUIRED = NO;
 				CODE_SIGN_IDENTITY = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "闪骑调校";
