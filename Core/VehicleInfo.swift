@@ -15,25 +15,34 @@ enum Field: Int, CaseIterable, Codable {
          "计量版本","彩屏版本","中控版本","仪表电压","容量 0E","容量 0F","容量 1A","容量 1E","电流上限"][rawValue]
     }
     var index: UInt8 {
-        let indices: Bytes = [0,2,28,0x1a,0x1e,0x44,0xb5,0xb1,0x3d,0xd1,2,0x92,14,15,26,30,0xa6]
-        return indices[rawValue]
+        switch self {
+        case .profile: return 0x00
+        case .soc, .center: return 0x02
+        case .core: return 0x1C
+        case .dash, .c1a: return 0x1A
+        case .energy, .c1e: return 0x1E
+        case .remain: return 0x44
+        case .battery: return 0xB5
+        case .volts: return 0xB1
+        case .meter: return 0x3D
+        case .color: return 0xD1
+        case .dis: return 0x92
+        case .c0e: return 0x0E
+        case .c0f: return 0x0F
+        case .current: return 0xA6
+        }
     }
     var module: UInt8 {
-        if self == .center { return 9 }
-        return self == .profile || self == .soc || Self.scan.contains(self) ? 16 : 1
+        switch self {
+        case .center: return Address.center
+        case .profile, .soc, .core, .c0e, .c0f, .c1a, .c1e: return Address.meter
+        default: return Address.dash
+        }
     }
     var width: UInt8 { self == .profile || self == .soc ? 1 : 2 }
-    var request: Bytes { [90,165,1,62,module,1,index,width] }
+    var request: Bytes { Frame.read(self) }
 
-    func parse(_ frame: Bytes) -> Int? {
-        guard frame.count >= 8, frame[3...6].elementsEqual([module,62,4,index]) else { return nil }
-        if self == .current {
-            guard frame.count <= 9 else { return nil }
-            if frame.count == 8 { return Int(frame[7]) }
-        }
-        guard frame.count >= 7 + Int(width) else { return nil }
-        return Int(frame[7]) + (width == 2 ? Int(frame[8]) << 8 : 0)
-    }
+    func parse(_ frame: Bytes) -> Int? { Frame.value(frame, for: self) }
 
     func voltage(_ raw: Int?) -> Int? {
         guard Self.writable.contains(self), let raw, (0...255).contains(raw) else { return nil }
@@ -122,9 +131,5 @@ struct Change {
               field.voltage(target) != nil else { return false }
         return field == .profile || old >> 4 == target >> 4
     }
-    var packet: Bytes {
-        var bytes: Bytes = [90,165,field.width,62,field.module,2,field.index,UInt8(target)]
-        if field.width == 2 { bytes.append(0) }
-        return bytes
-    }
+    var packet: Bytes { Frame.write(field, target) }
 }

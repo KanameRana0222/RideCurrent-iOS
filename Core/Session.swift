@@ -84,9 +84,8 @@ final class Session {
     func receive(_ chunk: Bytes) {
         run {
             buffer += chunk
-            while phase != .closed && buffer.count >= 3 {
-                guard buffer.starts(with: [90,165]) else { throw CodecError.malformed }
-                let size = 13 + Int(buffer[2])
+            while phase != .closed && buffer.count >= Frame.prefix {
+                let size = try Frame.packetSize(buffer)
                 guard buffer.count >= size else { break }
                 let packet = Array(buffer.prefix(size))
                 buffer.removeFirst(size)
@@ -95,7 +94,7 @@ final class Session {
         }
     }
 
-    private var authFrame: Bytes { [90,165,14,62,4,93,0] + serial }
+    private var authFrame: Bytes { Frame.handshake(.auth, serial) }
     private func authenticate() throws {
         codec.session(secret)
         wait(.auth, "正在认证…")
@@ -105,7 +104,7 @@ final class Session {
         if index == 3 {
             codec.session(codec.identity)
             wait(.confirm, "请在 60 秒内按下车辆配对键", 60000)
-            send(try codec.seal([90,165,32,62,4,92,0] + secret))
+            send(try codec.seal(Frame.handshake(.setPassword, secret)))
         } else {
             after(510) { try $0.prepare(index + 1) }
             send(try codec.seal(authFrame))
@@ -131,13 +130,13 @@ final class Session {
             decoded = try codec.open(packet)
             if decoded == nil { codec.session(codec.identity) }
         }
-        guard let p = decoded, p[4] == 62 else { return }
+        guard let p = decoded else { return }
         switch phase {
-        case .confirm where p[3] == 4 && p[5] == 92 && p.count == 7:
-            if p[6] == 1 { try authenticate() }
-            else if p[6] != 0 { close("车辆拒绝配对") }
-        case .auth where p[3] == 4 && p[5] == 93:
-            guard p[6] == 1 else { return close("认证失败，请检查密钥") }
+        case .confirm where Frame.isReply(p, from: Address.ble, command: .setPassword) && p.count == Frame.header:
+            if Frame.status(p) == Frame.success { try authenticate() }
+            else if Frame.status(p) != Frame.pending { close("车辆拒绝配对") }
+        case .auth where Frame.isReply(p, from: Address.ble, command: .auth):
+            guard Frame.status(p) == Frame.success else { return close("认证失败，请检查密钥") }
             secret.removeAll()
             try readCurrent()
         case .current:

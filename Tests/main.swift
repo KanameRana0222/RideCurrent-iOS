@@ -11,6 +11,16 @@ let hello = hex("5aa51ecdc3117dc1402b59eedfeb09765da778c5f0447280036a1eaf9caa463
 let reading = hex("5aa502637936aa5eaff162be860005")
 let baseline = [0,80,20000,0x259,720,10000,80,7200,0x429,0x155,0x5ca,0x51]
 
+precondition(Field.center.request == hex("5AA5013E09010202"))
+precondition(Field.core.request == hex("5AA5013E10011C02"))
+precondition(Change(field: .profile, target: 0x52).packet == hex("5AA5013E10020052"))
+precondition(Change(field: .dis, target: 0x51).packet == hex("5AA5023E0102925100"))
+precondition(Field.current.parse(hex("5AA501013E04A632")) == 50)
+precondition(Field.current.parse(hex("5AA503013E04A6320000")) == nil)
+precondition(Field.core.parse(hex("5AA502013E041C204E")) == nil)
+precondition(Field.core.parse(hex("5AA501103E041C20")) == nil)
+precondition(Field.core.parse(hex("5AA503103E041C204EFF")) == 20000)
+
 final class Harness {
     let s: Session
     let peer = Codec(name)
