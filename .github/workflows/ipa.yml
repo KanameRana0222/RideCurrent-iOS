@@ -25,7 +25,7 @@ jobs:
       - name: Verify checksum
         working-directory: build
         run: shasum -a 256 -c RideCurrent-unsigned.ipa.sha256
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: RideCurrent-unsigned
           if-no-files-found: error
