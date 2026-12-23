@@ -12,7 +12,7 @@ struct RideCurrentApp: App {
                 AdjustView().tabItem { Label("功能调整", systemImage: "slider.horizontal.3") }
                 SettingsView().tabItem { Label("设置", systemImage: "gearshape") }
             }
-            .tint(.accentColor)
+            .tint(.teal)
             .environmentObject(bluetooth)
             .onChange(of: phase) { state in
                 if state == .background {
@@ -29,7 +29,7 @@ private struct StatusView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Label(ble.session?.name ?? "闪骑调校", systemImage: "bolt.fill")
-                .font(.headline).foregroundStyle(Color.accentColor)
+                .font(.headline).foregroundStyle(.teal)
             HStack {
                 if ble.scanning || ble.session?.ready == false { ProgressView().controlSize(.small) }
                 Text(ble.status).font(.subheadline)

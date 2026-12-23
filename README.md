@@ -26,7 +26,7 @@ bash scripts/test.sh       # macOS + Swift 命令行工具即可运行
 bash scripts/build-ipa.sh  # 需完整 Xcode
 ```
 
-输出为 `build/RideCurrent-unsigned.ipa` 和 `build/RideCurrent-unsigned.ipa.sha256`。如 Xcode 位于非标准路径，设置 `DEVELOPER_DIR` 指向其 `Contents/Developer`。
+输出为 `build/RideCurrent-unsigned.ipa` 和 `build/RideCurrent-unsigned.ipa.sha256`。脚本直接指定 `iphoneos` 真机 SDK，使用独立 PNG 图标，无需安装模拟器运行时。若 Xcode 界面提示缺少 iOS 平台，请优先使用上述脚本。如 Xcode 位于非标准路径，设置 `DEVELOPER_DIR` 指向其 `Contents/Developer`。
 
 发布在本机完成，不使用模拟器或云端构建。先将独立仓库推送到 GitHub 并登录 GitHub CLI，更新工程的 `MARKETING_VERSION` 与 `CURRENT_PROJECT_VERSION`，提交并推送修改。以下示例会**公开发布**预发布版本（含连字符的标签标记为预发布）。脚本核对本地和远端版本，重新测试及构建，并把 IPA 和校验文件附加到 GitHub Release。
 
