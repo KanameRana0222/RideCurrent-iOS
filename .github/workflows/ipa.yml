@@ -1,0 +1,34 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    tags: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Show Xcode version
+        run: xcodebuild -version
+      - name: Run tests
+        run: bash scripts/test.sh
+      - name: Build unsigned IPA
+        run: bash scripts/build-ipa.sh
+      - name: Verify checksum
+        working-directory: build
+        run: shasum -a 256 -c RideCurrent-unsigned.ipa.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RideCurrent-unsigned
+          if-no-files-found: error
+          path: |
+            build/RideCurrent-unsigned.ipa
+            build/RideCurrent-unsigned.ipa.sha256

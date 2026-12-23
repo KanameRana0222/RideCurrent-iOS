@@ -6,7 +6,7 @@
 
 ## 安装
 
-在仓库 Releases 中下载 `RideCurrent-unsigned.ipa` 和同名 `.sha256` 文件。在下载目录执行 `shasum -a 256 -c RideCurrent-unsigned.ipa.sha256` 核验文件。未签名 IPA 无法直接安装，需使用自己信任的自签工具（如 AltStore Classic 或 Sideloadly）和自己的 Apple 账户签名安装，按 iOS 提示信任开发者、开启开发者模式。签名有效期取决于账户类型；续签请保持同一签名身份和应用标识，以免丢失本地备份。切勿向本项目提交 Apple 账户、证书或配对密钥。
+从 Actions 构建产物（见下文）或已有的 Release 获取 `RideCurrent-unsigned.ipa` 和同名 `.sha256` 文件。在文件所在目录执行 `shasum -a 256 -c RideCurrent-unsigned.ipa.sha256` 核验文件。未签名 IPA 无法直接安装，需使用自己信任的自签工具（如 AltStore Classic 或 Sideloadly）和自己的 Apple 账户签名安装，按 iOS 提示信任开发者、开启开发者模式。签名有效期取决于账户类型；续签请保持同一签名身份和应用标识，以免丢失本地备份。切勿向本项目提交 Apple 账户、证书或配对密钥。
 
 ## 操作
 
@@ -28,13 +28,14 @@ bash scripts/build-ipa.sh  # 需完整 Xcode
 
 输出为 `build/RideCurrent-unsigned.ipa` 和 `build/RideCurrent-unsigned.ipa.sha256`。脚本直接指定 `iphoneos` 真机 SDK，使用独立 PNG 图标，无需安装模拟器运行时。若 Xcode 界面提示缺少 iOS 平台，请优先使用上述脚本。如 Xcode 位于非标准路径，设置 `DEVELOPER_DIR` 指向其 `Contents/Developer`。
 
-发布在本机完成，不使用模拟器或云端构建。先将独立仓库推送到 GitHub 并登录 GitHub CLI，更新工程的 `MARKETING_VERSION` 与 `CURRENT_PROJECT_VERSION`，提交并推送修改。以下示例会**公开发布**预发布版本（含连字符的标签标记为预发布）。脚本核对本地和远端版本，重新测试及构建，并把 IPA 和校验文件附加到 GitHub Release。
+推送任意标签到 GitHub 时，[Build unsigned IPA](https://github.com/KanameRana0222/RideCurrent-iOS/actions/workflows/ipa.yml) 会自动测试、打包并校验。也可以在 Actions 页面选择 **Run workflow** 手动构建。成功后在对应运行的 **Artifacts** 下载 `RideCurrent-unsigned`，解压后可获取 IPA 和校验文件。工作流不会自动创建 Release。应用版本取自工程的 `MARKETING_VERSION` 与 `CURRENT_PROJECT_VERSION`，请在打标签前更新并提交。
 
 ```bash
 git tag v1.0.0-beta.1
 git push origin v1.0.0-beta.1
-bash scripts/release.sh v1.0.0-beta.1
 ```
+
+如需另行创建 GitHub Release，在本机登录 GitHub CLI 后执行 `bash scripts/release.sh v1.0.0-beta.1`。脚本核对本地和远端版本，重新测试及构建，并把 IPA 和校验文件附加到 Release（含连字符的标签标记为预发布）。Release 可见性随仓库设置。
 
 `Core/` 包含协议、会话、校验和备份；`App/` 包含界面与 CoreBluetooth 传输；`Tests/` 使用合成序列号、Android 测试向量和模拟对端。测试无法替代真机和实车验收。反馈时请遮挡车辆标识和密钥。
 
