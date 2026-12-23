@@ -251,8 +251,7 @@ private struct SettingsView: View {
                     Text("错误配置可能导致过热、车辆损坏或人身伤害。项目按现状提供，请自行评估风险。")
                 }
                 Section("开源致谢") {
-                    Link("BFGCalibration", destination: URL(string: "https://github.com/NYK555/BFGCalibration")!)
-                    Link("Ninebot-BFG-Calibration", destination: URL(string: "https://github.com/sunce66666666/Ninebot-BFG-Calibration")!)
+                    Link("极光枫叶good · 九号 BFG 电量校准研究（MIT）", destination: URL(string: "https://github.com/sunce66666666/Ninebot-BFG-Calibration")!)
                     Link("Material Icons · Apache 2.0", destination: URL(string: "https://github.com/google/material-design-icons")!)
                 }
             }.navigationTitle("设置")
